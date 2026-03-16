@@ -1,21 +1,33 @@
-The toolkit includes template files to help you get a new mod set up quickly. After running [setup](Setup), you'll have the following starter files to customize.
+The toolkit provides a complete mod template with everything needed to start a new EU5 mod. After running [setup](Setup) or downloading from the `toolkit-release` branch, you'll have the following files.
 
-## metadata.json
+## Mod Metadata
 
-`.metadata/metadata.json` &mdash; Pre-filled with placeholder values. Update the `name`, `id`, `short_description`, `supported_game_version`, and `tags` for your mod.
+`.metadata/metadata.json` &mdash; Pre-filled with placeholder values for `name`, `id`, `short_description`, `supported_game_version`, and all available `tags`. Update these for your mod.
 
-The template uses `[Mod Name] Dev` and `[modname].dev` as the name and ID. The ` Dev` / `.dev` suffixes let the [Upload Tool](Upload-Tool) distinguish between your development and release versions.
+```json
+{
+	"name": "[Mod Name] Dev",
+	"id": "[modname].dev",
+	"version": "0.1",
+	"game_id": "eu5",
+	"supported_game_version": "1.1.*",
+	"short_description": "[Short Description]",
+	"tags": ["Government and Estates", "Trade and Economics", "..."]
+}
+```
+
+The ` Dev` / `.dev` suffixes let the [Upload Tool](Upload-Tool) distinguish between your development and release versions.
 
 ## Thumbnails
 
-- `.metadata/thumbnail.png` &mdash; Default thumbnail used in-game and for dev uploads.
+- `.metadata/thumbnail.png` &mdash; Placeholder thumbnail displayed in-game and used for dev uploads.
 - `.metadata/thumbnail-release.png` &mdash; Used for release uploads (falls back to `thumbnail.png` if missing).
 - `assets/images/thumbnail.psd` &mdash; Photoshop template for creating your own thumbnail.
 - `assets/images/thumbnail-alt.psd` &mdash; Alternative Photoshop template.
 
 ## Localization
 
-`main_menu/localization/english/tmp_l_english.yml` &mdash; Starter localization file showing the expected format:
+`main_menu/localization/english/tmp_l_english.yml` &mdash; Starter localization file showing the EU5 YAML format:
 
 ```yaml
 l_english:
@@ -26,15 +38,40 @@ Rename and edit this file with your mod's localization keys. The [Translation To
 
 ## Workshop Page
 
+`assets/workshop/workshop-description.bbcode` &mdash; A BBCode template for your Steam Workshop page with placeholder sections for overview, features, planned features, localizations, changelog, and compatibility. Uses `$item-id$` tokens that are automatically replaced with your Workshop item ID by the [Translation Tool](Translation-Tool) and [Upload Tool](Upload-Tool). Includes a `--NO-TRANSLATE-BELOW--` section with links to translated versions of the page.
+
 `assets/workshop/translations/translation_template.txt` &mdash; Controls the format of translated Workshop pages. Uses tokens like `$Translated-Title$`, `$Original-Title$`, `$Translated-Description$`, etc. See [Translation Tool &mdash; Template Tokens](Translation-Tool#template-tokens) for details.
+
+## Game Data
+
+`in_game/common/dummy.txt` &mdash; Stub file to create the `in_game/` directory structure. Replace with your actual mod game data.
+
+## Submod Example
+
+`submods/submod-example/` &mdash; A complete example submod with its own metadata, thumbnail, and localization:
+
+- `submods/submod-example/.metadata/metadata.json` &mdash; Submod metadata with a `dependency` relationship pointing to the primary mod.
+- `submods/submod-example/.metadata/thumbnail.png` &mdash; Submod thumbnail.
+- `submods/submod-example/main_menu/localization/english/tmp_l_english.yml` &mdash; Submod localization starter.
 
 ## README
 
-`README-TEMPLATE.md` &mdash; A readme template for your mod's GitHub repository with placeholder sections for mod name, description, Steam Workshop badge, and installation instructions. Rename to `README.md` when ready.
+`README.md` &mdash; A readme template for your mod's GitHub repository with `[Insert ...]` placeholders for mod name, description, and Steam Workshop link. Edit with your mod's details.
 
-## Environment and Editor Config
+## Configuration
 
+- `tools/config.toml` &mdash; Central toolkit configuration. See [Configuration](Configuration#configtoml).
 - `.env-template` &mdash; Copy to `.env` and fill in your DeepL and/or Gemini API keys. See [Configuration](Configuration#env).
-- `.editorconfig` &mdash; Enforces EU5 formatting conventions (CRLF line endings, tabs, UTF-8 with BOM). Most editors pick this up automatically.
-- `.gitattributes` &mdash; Ensures CRLF line endings for all files except shell scripts (LF).
-- `.gitignore` &mdash; Excludes IDE directories, `.env`, and Python cache from version control.
+
+## Editor and Git Config
+
+These are set up specifically for EU5 modding conventions:
+
+- `.editorconfig` &mdash; Enforces EU5 formatting: CRLF line endings, tab indentation, UTF-8 with BOM for `.txt`/`.yml`/`.gui` files, 1-space indent for YAML and BBCode, LF for shell scripts.
+- `.gitattributes` &mdash; Ensures CRLF line endings for all files except shell scripts (LF) at the Git level.
+- `.gitignore` &mdash; Excludes IDE directories (`.vscode`, `.idea`), `.env`, Python cache, and macOS files.
+- `.ignore` &mdash; Search ignore file (used by tools like ripgrep). Separate from `.gitignore` as it ignores less &mdash; some files shouldn't be committed but should still appear in search results.
+
+## License
+
+`LICENSE` &mdash; GNU General Public License v3.0.
