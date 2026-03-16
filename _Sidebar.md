@@ -6,11 +6,10 @@
 - [Setup](Setup)
   - [Automatic Setup](Setup#automatic-setup)
   - [Manual Setup](Setup#manual-setup)
+- [Mod Template](Mod-Template)
 - [Configuration](Configuration)
   - [config.toml](Configuration#configtoml)
   - [.env](Configuration#env)
-  - [metadata.json](Configuration#metadatajson)
-- [Project Structure](Project-Structure)
 
 </details>
 
