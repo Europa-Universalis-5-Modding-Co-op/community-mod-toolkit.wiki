@@ -61,7 +61,7 @@ This file should **never** be committed to a public repository.
 
 ## metadata.json
 
-`.metadata/metadata.json` contains the mod's identity: name, ID, version, supported game version, and tags. This file is used by both the upload and translation tools.
+`.metadata/metadata.json` is required by EU5 for mods to function. It contains the mod's identity: name, ID, version, supported game version, and tags. The toolkit provides a template for ease of setting up a new mod, and several tools also read from it:
 
 - The upload tool reads `name` and `id`, stripping ` Dev` / `.dev` suffixes for release builds.
 - The translation tool reads `name` for workshop title translation.
