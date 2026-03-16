@@ -1,4 +1,4 @@
-The toolkit uses two configuration files, both located in the mod root or `tools/` directory.
+The toolkit uses two configuration files: `tools/config.toml` and `.env` in the mod root.
 
 ## config.toml
 
