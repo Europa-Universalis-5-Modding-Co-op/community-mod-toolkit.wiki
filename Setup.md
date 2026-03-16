@@ -1,5 +1,3 @@
-# Setup
-
 ## Automatic Setup
 
 `setup.py` copies all toolkit files into your mod folder and adds the toolkit repository as a Git remote. Having the remote lets you update the toolkit later by merging from the `toolkit-release` branch.

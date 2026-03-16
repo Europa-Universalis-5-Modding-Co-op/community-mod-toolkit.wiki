@@ -1,5 +1,3 @@
-# Upload Tool
-
 `upload.py` builds a minimal release folder (stripping tooling, git files, and development artifacts) and uploads it to the Steam Workshop. It can also upload Workshop page titles and descriptions.
 
 Steam must be running for uploads to work.

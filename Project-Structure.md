@@ -1,5 +1,3 @@
-# Project Structure
-
 ```text
 my-mod/
 ├── .metadata/                      # Mod metadata and thumbnails

@@ -1,5 +1,3 @@
-# Translation Tool
-
 `translate.py` auto-translates localization files and Steam Workshop page titles/descriptions using DeepL or Gemini. It reads from the source language directory and writes translated files for every EU5 supported language.
 
 Localization and workshop translations are independent &mdash; either side can be missing and the script processes whatever is available.

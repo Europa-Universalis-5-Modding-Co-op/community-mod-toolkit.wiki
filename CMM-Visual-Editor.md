@@ -1,5 +1,3 @@
-# CMM Visual Editor
-
 A browser-based visual editor for creating mod settings in the [Community Mod Menu (CMM)](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/wiki/Community-Mod-Menu) without writing code. It generates all necessary Paradox script and localization files automatically.
 
 Supported setting types: toggle, button, numeric, slider, dropdown, text, and settings list &mdash; with per-mod tabs, groups, search, and global settings with host-only access in multiplayer.

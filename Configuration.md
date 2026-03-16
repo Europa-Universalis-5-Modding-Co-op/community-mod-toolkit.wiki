@@ -1,6 +1,4 @@
-# Configuration
-
-The toolkit uses three configuration files. All are located in the mod root or `tools/` directory.
+The toolkit uses two configuration files, both located in the mod root or `tools/` directory.
 
 ## config.toml
 
@@ -59,12 +57,3 @@ GEMINI_API_KEY=your_key_here
 
 This file should **never** be committed to a public repository.
 
-## metadata.json
-
-`.metadata/metadata.json` is required by EU5 for mods to function. It contains the mod's identity: name, ID, version, supported game version, and tags. The toolkit provides a template for ease of setting up a new mod, and several tools also read from it:
-
-- The upload tool reads `name` and `id`, stripping ` Dev` / `.dev` suffixes for release builds.
-- The translation tool reads `name` for workshop title translation.
-- Version-gated uploads compare the `version` field against the last successful upload.
-
-Each submod has its own `metadata.json` at `submods/<name>/.metadata/metadata.json`.
