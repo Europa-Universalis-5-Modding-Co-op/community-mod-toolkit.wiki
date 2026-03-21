@@ -17,6 +17,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `gemini_localization_system_prompt` | *(built-in)* | System prompt for Gemini localization translations |
 | `gemini_description_system_prompt` | *(built-in)* | System prompt for Gemini description translations |
 | `gemini_title_system_prompt` | *(built-in)* | System prompt for Gemini title translations |
+| `gemini_additional_context` | `""` | Optional additional context appended to all Gemini translation prompts (localization, title, and description). Useful for providing mod-specific terminology or thematic context. Skipped when blank. |
 
 ### Upload Settings
 
