@@ -92,7 +92,7 @@ python tools/translate.py --change-notes
 
 Or set `translate_change_notes_by_default = true` in `tools/config.toml`.
 
-Change notes are read from `assets/workshop/change-notes.bbcode`. The file supports multiple versioned entries using `# v` headers &mdash; only the latest (topmost) entry is translated. See [Upload Tool &mdash; Change Notes](Upload-Tool#change-notes) for the file format.
+Change notes are read from `assets/workshop/change-notes.bbcode`. The file supports multiple versioned entries using `# v` headers &mdash; only the latest (topmost) entry body is translated (the version header line is never included in translations). See [Upload Tool &mdash; Change Notes](Upload-Tool#change-notes) for the file format.
 
 Translated change notes are written to `assets/workshop/translations/change-notes_<lang>.txt`.
 
