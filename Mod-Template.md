@@ -65,12 +65,7 @@ Rename and edit this file with your mod's localization keys. The [Translation To
 
 ## Editor and Git Config
 
-These are set up specifically for EU5 modding conventions:
-
-- `.editorconfig` &mdash; Enforces EU5 formatting: CRLF line endings, tab indentation, UTF-8 with BOM for `.txt`/`.yml`/`.gui` files, 1-space indent for YAML and BBCode, LF for shell scripts.
-- `.gitattributes` &mdash; Ensures CRLF line endings for all files except shell scripts (LF) at the Git level.
-- `.gitignore` &mdash; Excludes IDE directories (`.vscode`, `.idea`), `.env`, Python cache, and macOS files.
-- `.ignore` &mdash; Search ignore file (used by tools like ripgrep). Separate from `.gitignore` as it ignores less &mdash; some files shouldn't be committed but should still appear in search results.
+The toolkit includes `.editorconfig`, `.gitattributes`, `.gitignore`, and `.ignore` files that automatically enforce EU5 formatting conventions &mdash; handling UTF-8 BOM encoding, line endings, and indentation without any manual setup. See [Editor and Git Configuration](Editor-and-Git-Configuration) for details.
 
 ## License
 

@@ -1,4 +1,4 @@
-A community-driven toolkit for [Europa Universalis V](https://store.steampowered.com/app/3450310/Europa_Universalis_V/) modding. It provides a mod template and a set of integrated tools for automating common tasks like Steam Workshop uploads and localization translation.
+A community-driven toolkit for [Europa Universalis V](https://store.steampowered.com/app/3450310/Europa_Universalis_V/) modding. It provides a mod template, [editor and Git configuration](Editor-and-Git-Configuration) that automatically enforces EU5 formatting conventions (UTF-8 BOM, line endings, indentation), and a set of integrated tools for automating common tasks like Steam Workshop uploads and localization translation.
 
 The tools share a common configuration (`tools/config.toml`) and project structure, so you can set up once and use any combination of them.
 

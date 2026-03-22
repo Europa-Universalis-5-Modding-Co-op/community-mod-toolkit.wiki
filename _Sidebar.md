@@ -7,6 +7,7 @@
   - [Automatic Setup](Setup#automatic-setup)
   - [Manual Setup](Setup#manual-setup)
 - [Mod Template](Mod-Template)
+- [Editor and Git Configuration](Editor-and-Git-Configuration)
 - [Configuration](Configuration)
   - [config.toml](Configuration#configtoml)
   - [.env](Configuration#env)
