@@ -18,6 +18,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `gemini_description_system_prompt` | *(built-in)* | System prompt for Gemini description translations |
 | `gemini_title_system_prompt` | *(built-in)* | System prompt for Gemini title translations |
 | `gemini_additional_context` | `""` | Optional additional context appended to all Gemini translation prompts (localization, title, and description). Useful for providing mod-specific terminology or thematic context. Skipped when blank. |
+| `translate_change_notes_by_default` | `false` | Include change notes when running `translate.py` without `--change-notes` |
 
 ### Upload Settings
 
@@ -29,6 +30,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `upload_workshop_pages_by_default` | `true` | Upload workshop pages when running `upload.py` without flags |
 | `upload_submods_by_default` | `false` | Upload submods when running `upload.py` without `--submods` |
 | `upload_only_on_version_change` | `false` | Only upload when `metadata.json` version changes since last upload |
+| `upload_change_notes_by_default` | `false` | Include change notes when running `upload.py` without `--change-notes` |
 | `workshop_dev_name` | `""` | Optional override for the dev mod name with `--dev` |
 
 ### Submod Mapping

@@ -42,6 +42,8 @@ Rename and edit this file with your mod's localization keys. The [Translation To
 
 `assets/workshop/translations/translation_template.txt` &mdash; Controls the format of translated Workshop pages. Uses tokens like `$Translated-Title$`, `$Original-Title$`, `$Translated-Description$`, etc. See [Translation Tool &mdash; Template Tokens](Translation-Tool#template-tokens) for details.
 
+`assets/workshop/change-notes.bbcode` &mdash; Steam Workshop change notes. Supports versioned entries with `# v` headers (latest at top). See [Upload Tool &mdash; Change Notes](Upload-Tool#change-notes) for the format and how versioned entries are matched during upload and translation.
+
 ## Game Data
 
 `in_game/common/dummy.txt` &mdash; Stub file to create the `in_game/` directory structure. Replace with your actual mod game data.

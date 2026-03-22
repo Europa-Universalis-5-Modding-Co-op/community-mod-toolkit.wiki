@@ -83,6 +83,19 @@ Template resolution order for submods: submod template &rarr; main mod template 
 
 Every input part is optional. If a submod has only a workshop description and no localization folder, the script translates the description and skips localization for that submod.
 
+## Change Notes
+
+Translate change notes alongside workshop pages by passing `--change-notes`:
+```bash
+python tools/translate.py --change-notes
+```
+
+Or set `translate_change_notes_by_default = true` in `tools/config.toml`.
+
+Change notes are read from `assets/workshop/change-notes.bbcode`. The file supports multiple versioned entries using `# v` headers &mdash; only the latest (topmost) entry is translated. See [Upload Tool &mdash; Change Notes](Upload-Tool#change-notes) for the file format.
+
+Translated change notes are written to `assets/workshop/translations/change-notes_<lang>.txt`.
+
 ## Caching
 
 Translation hashes are stored in `tools/dependencies/.translate_hashes.json`. Only changed content is re-translated.
