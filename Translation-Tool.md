@@ -18,12 +18,23 @@ Localization and workshop translations are independent &mdash; either side can b
 
 ## Usage
 
+Run with your configured defaults:
 ```bash
-python tools/translate.py              # translate main mod
-python tools/translate.py --submods    # translate main mod + all submods
+python tools/translate.py
 ```
 
-To include submods by default without `--submods`, set `translate_submods_by_default = true` in `tools/config.toml`.
+Override defaults for a specific run with flags:
+```bash
+python tools/translate.py -m               # translate mod localization only
+python tools/translate.py -wp              # translate workshop pages only
+python tools/translate.py -cn              # translate change notes only
+python tools/translate.py -s               # include submods
+python tools/translate.py -m -cn           # translate localization + change notes
+```
+
+Long-form flags (`--mod`, `--workshop-pages`, `--change-notes`, `--submods`) also work.
+
+Mod localization (`-m`) and change notes (`-cn`) do not require a `workshop_upload_item_id`. Workshop pages (`-wp`) do, since the `$item-id$` token must be resolved before translation.
 
 ## Localization
 
@@ -69,7 +80,7 @@ If the template is missing or invalid, the script falls back to a default output
 
 ## Submods
 
-With `--submods`, each folder under `submods/` is processed independently:
+With `-s`/`--submods`, each folder under `submods/` is processed independently:
 
 | Path | Purpose |
 |------|---------|
@@ -85,9 +96,10 @@ Every input part is optional. If a submod has only a workshop description and no
 
 ## Change Notes
 
-Translate change notes alongside workshop pages by passing `--change-notes`:
+Change notes are an independent translation target, separate from workshop pages. They do not require a valid `workshop_upload_item_id`.
+
 ```bash
-python tools/translate.py --change-notes
+python tools/translate.py -cn
 ```
 
 Or set `translate_change_notes_by_default = true` in `tools/config.toml`.
