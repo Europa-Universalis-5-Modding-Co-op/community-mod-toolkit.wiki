@@ -11,7 +11,6 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `source_language` | `"english"` | Source language for translations. Options: english, french, german, spanish, polish, russian, simp_chinese, turkish, braz_por, japanese, korean |
 | `localization_translator` | `"deepl"` | API for localization translation. Options: `deepl`, `gemini-3-flash` |
 | `translate_workshop` | `true` | Auto-translate workshop title and description. Overridden by `-wp`/`--workshop-pages` |
-| `translate_submods_by_default` | `false` | Include submods when running `translate.py` without `-s`/`--submods` |
 | `workshop_description_translator` | `"gemini-3-flash"` | API for workshop description translation |
 | `workshop_title_translator` | `"gemini-3-flash"` | API for workshop title translation |
 | `gemini_localization_system_prompt` | *(built-in)* | System prompt for Gemini localization translations |
@@ -19,6 +18,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `gemini_title_system_prompt` | *(built-in)* | System prompt for Gemini title translations |
 | `gemini_additional_context` | `""` | Optional additional context appended to all Gemini translation prompts (localization, title, and description). Useful for providing mod-specific terminology or thematic context. Skipped when blank. |
 | `translate_change_notes_by_default` | `false` | Include change notes when running `translate.py` without `-cn`/`--change-notes` |
+| `translate_submods_by_default` | `false` | Include submods when running `translate.py` without `-s`/`--submods` |
 
 ### Upload Settings
 
@@ -28,9 +28,9 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `workshop_upload_item_id_dev` | `0` | Workshop item ID for `-d`/`--dev` uploads. Set to `0` to create a new item. |
 | `upload_mod_by_default` | `true` | Upload mod files when running `upload.py` without flags |
 | `upload_workshop_pages_by_default` | `true` | Upload workshop pages when running `upload.py` without flags |
-| `upload_submods_by_default` | `false` | Upload submods when running `upload.py` without `-s`/`--submods` |
 | `upload_only_on_version_change` | `false` | Only upload when `metadata.json` version changes since last upload |
 | `upload_change_notes_by_default` | `false` | Upload change notes when running `upload.py` without `-cn`/`--change-notes` |
+| `upload_submods_by_default` | `false` | Upload submods when running `upload.py` without `-s`/`--submods` |
 | `workshop_dev_name` | `""` | Optional override for the dev mod name with `-d`/`--dev` |
 
 ### Submod Mapping
