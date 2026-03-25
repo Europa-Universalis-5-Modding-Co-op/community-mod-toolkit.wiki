@@ -22,8 +22,10 @@ The ` Dev` / `.dev` suffixes let the [Upload Tool](Upload-Tool) distinguish betw
 
 - `.metadata/thumbnail.png` &mdash; Placeholder thumbnail displayed in-game and used for dev uploads.
 - `.metadata/thumbnail-release.png` &mdash; Used for release uploads (falls back to `thumbnail.png` if missing).
-- `assets/images/thumbnail.psd` &mdash; Photoshop template for creating your own thumbnail.
-- `assets/images/thumbnail-alt.psd` &mdash; Alternative Photoshop template.
+- `assets/images/thumbnail.psd` &mdash; Template for creating your own thumbnail.
+- `assets/images/thumbnail-alt.psd` &mdash; Alternative template.
+
+These `.psd` templates can be edited with [Photopea](https://www.photopea.com/) (free, browser-based) or Adobe Photoshop.
 
 ## Localization
 
