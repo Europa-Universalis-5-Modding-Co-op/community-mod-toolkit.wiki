@@ -29,5 +29,5 @@ Without the toolkit remote, you will need to manually check and copy over update
 If you used the automatic setup, update the toolkit by merging from the remote:
 ```bash
 git fetch community-mod-toolkit
-git merge community-mod-toolkit/toolkit-release --allow-unrelated-histories
+git merge community-mod-toolkit/toolkit-release --no-edit
 ```
