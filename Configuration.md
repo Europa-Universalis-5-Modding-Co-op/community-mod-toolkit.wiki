@@ -28,7 +28,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `workshop_upload_item_id_dev` | `0` | Workshop item ID for `-d`/`--dev` uploads. Set to `0` to create a new item. |
 | `upload_mod_by_default` | `true` | Upload mod files when running `upload.py` without flags |
 | `upload_workshop_pages_by_default` | `true` | Upload workshop pages when running `upload.py` without flags |
-| `upload_only_on_version_change` | `false` | Only upload when `metadata.json` version changes since last upload |
+| `upload_only_on_version_change` | `false` | Only upload when `metadata.json` version changes since last upload. Bypassed when target flags (`-m`, `-wp`, `-s`, `-cn`) are passed on the command line. |
 | `upload_change_notes_by_default` | `false` | Upload change notes when running `upload.py` without `-cn`/`--change-notes` |
 | `upload_submods_by_default` | `false` | Upload submods when running `upload.py` without `-s`/`--submods` |
 | `workshop_dev_name` | `""` | Optional override for the dev mod name with `-d`/`--dev` |

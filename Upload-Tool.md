@@ -133,3 +133,5 @@ Translated change notes from `assets/workshop/translations/change-notes_<lang>.t
 Set `upload_only_on_version_change = true` in `tools/config.toml` to only upload when the `version` field in `metadata.json` has changed since the last successful upload.
 
 Last uploaded versions are tracked in `tools/dependencies/.upload_versions.json` (created automatically).
+
+Passing any target flag on the command line (`-m`, `-wp`, `-s`, `-cn`) forces the selected uploads to run and bypasses version gating for that run, even when `upload_only_on_version_change = true`.
