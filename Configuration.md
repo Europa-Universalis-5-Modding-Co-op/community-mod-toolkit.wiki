@@ -10,7 +10,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 |-----|---------|-------------|
 | `source_language` | `"english"` | Source language for translations. Options: english, french, german, spanish, polish, russian, simp_chinese, turkish, braz_por, japanese, korean |
 | `localization_translator` | `"deepl"` | API for localization translation. Options: `deepl`, `gemini-3-flash` |
-| `translate_workshop` | `true` | Auto-translate workshop title and description. Overridden by `-wp`/`--workshop-pages` |
+| `translate_workshop_by_default` | `true` | Auto-translate workshop title and description. Overridden by `-wp`/`--workshop-pages` |
 | `workshop_description_translator` | `"gemini-3-flash"` | API for workshop description translation |
 | `workshop_title_translator` | `"gemini-3-flash"` | API for workshop title translation |
 | `gemini_localization_system_prompt` | *(built-in)* | System prompt for Gemini localization translations |

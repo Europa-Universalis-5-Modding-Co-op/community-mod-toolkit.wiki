@@ -55,7 +55,7 @@ Lines that consist purely of tags or formatting characters are automatically ski
 
 ## Workshop Pages
 
-When `translate_workshop = true` in config, the tool translates your Workshop title and description.
+When `translate_workshop_by_default = true` in config, the tool translates your Workshop title and description.
 
 - **Title** is read from `.metadata/metadata.json` (`name` field, with trailing ` Dev` removed).
 - **Description** is read from `assets/workshop/workshop-description.bbcode`.
