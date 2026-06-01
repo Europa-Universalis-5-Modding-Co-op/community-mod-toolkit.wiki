@@ -1,4 +1,4 @@
-`upload.py` builds a minimal release folder (stripping tooling, git files, and development artifacts) and uploads it to the Steam Workshop. It can also upload Workshop page titles and descriptions.
+`upload.py` builds a minimal release folder (stripping tooling, git files, and development artifacts) and uploads it to the Steam Workshop. It can also upload Workshop page titles, descriptions, and tags.
 
 Steam must be running for uploads to work.
 
@@ -40,6 +40,8 @@ python tools/upload.py -m -wp -cn        # upload mod, pages, and change notes
 ```
 
 Long-form flags (`--mod`, `--workshop-pages`, `--change-notes`, `--submods`, `--dev`) also work.
+
+`-wp` applies the mod's `tags` too, so you can update tags without re-uploading content.
 
 When mod upload runs, a release folder is created at `../mod-name-release` containing:
 - `metadata.json` with ` Dev` and `.dev` removed from name and ID
