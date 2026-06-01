@@ -4,7 +4,7 @@ Steam must be running for uploads to work.
 
 ## Setup
 
-1. **Set your mod's metadata:** Edit `.metadata/metadata.json` with your mod name and ID. Append ` Dev` to the name and `.dev` to the ID for development (these suffixes are stripped for release builds).
+1. **Set your mod's metadata:** Edit `.metadata/metadata.json` with your mod name and ID. Append ` Dev` to the name and `.dev` to the ID for development (these suffixes are stripped for release builds). The `tags` array sets the mod's Steam Workshop tags.
 
 2. **Set the Workshop item ID:** Update `workshop_upload_item_id` in `tools/config.toml`. Set to `0` to create a new item on first upload.
 
@@ -66,7 +66,7 @@ Upload all submods from `submods/`:
 python tools/upload.py -s
 ```
 
-Each submod uses its own `submods/<name>/.metadata/metadata.json` for identity and version. Configure submod Workshop IDs with `[[submods]]` entries in `tools/config.toml`:
+Each submod uses its own `submods/<name>/.metadata/metadata.json` for identity, version, and Workshop tags. Configure submod Workshop IDs with `[[submods]]` entries in `tools/config.toml`:
 
 ```toml
 [[submods]]
