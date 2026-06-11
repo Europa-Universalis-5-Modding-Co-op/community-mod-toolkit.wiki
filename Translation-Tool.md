@@ -57,7 +57,7 @@ Lines that consist purely of tags or formatting characters are automatically ski
 
 When `translate_workshop_by_default = true` in config, the tool translates your Workshop title and description.
 
-- **Title** is read from `.metadata/metadata.json` (`name` field, with trailing ` Dev` removed).
+- **Title** is read from `.metadata/metadata.json` (`name` field, with trailing ` Dev` removed), or from `workshop_name` in `tools/config.toml` when set.
 - **Description** is read from `assets/workshop/workshop-description.bbcode`.
 - Translated outputs are written to `assets/workshop/translations/`.
 
@@ -114,7 +114,7 @@ Translation hashes are stored in `tools/dependencies/.translate_hashes.json`. On
 
 - **Localization:** Keys unchanged since last translation are skipped.
 - **Workshop descriptions:** Re-translated only when the `.bbcode` file changes or when the selected translation provider changes.
-- **Workshop titles:** Generated once and never overwritten. Delete the translated title files to force re-translation.
+- **Workshop titles:** Re-translated when the source title or the selected translation provider changes.
 
 Delete `.translate_hashes.json` to force a full re-translation.
 

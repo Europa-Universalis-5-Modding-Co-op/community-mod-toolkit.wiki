@@ -31,6 +31,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `upload_only_on_version_change` | `false` | Only upload when `metadata.json` version changes since last upload. Bypassed when target flags (`-m`, `-wp`, `-s`, `-cn`) are passed on the command line. |
 | `upload_change_notes_by_default` | `false` | Upload change notes when running `upload.py` without `-cn`/`--change-notes` |
 | `upload_submods_by_default` | `false` | Upload submods when running `upload.py` without `-s`/`--submods` |
+| `workshop_name` | `""` | Optional override for the release Workshop title when it should differ from the `metadata.json` name. Also used as the source text for title translation. |
 | `workshop_dev_name` | `""` | Optional override for the dev mod name with `-d`/`--dev` |
 
 ### Submod Mapping

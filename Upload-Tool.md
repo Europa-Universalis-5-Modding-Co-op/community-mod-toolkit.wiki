@@ -4,7 +4,7 @@ Steam must be running for uploads to work.
 
 ## Setup
 
-1. **Set your mod's metadata:** Edit `.metadata/metadata.json` with your mod name and ID. Append ` Dev` to the name and `.dev` to the ID for development (these suffixes are stripped for release builds). The `tags` array sets the mod's Steam Workshop tags.
+1. **Set your mod's metadata:** Edit `.metadata/metadata.json` with your mod name and ID. Append ` Dev` to the name and `.dev` to the ID for development (these suffixes are stripped for release builds). The `tags` array sets the mod's Steam Workshop tags. To give the Workshop page a different title than the mod name, set `workshop_name` in `tools/config.toml`.
 
 2. **Set the Workshop item ID:** Update `workshop_upload_item_id` in `tools/config.toml`. Set to `0` to create a new item on first upload.
 
