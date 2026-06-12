@@ -52,11 +52,11 @@ When mod upload runs, a release folder is created at `../mod-name-release` conta
 
 Set `workshop_version_card` in `tools/config.toml` to show the supported game version in front of the Workshop title:
 
-| Value | Workshop title |
-|-------|----------------|
-| `1.2` | `[1.2] Mod Name` |
-| `1.2 & 1.3` | `[1.2 & 1.3] Mod Name` |
-| `1.2-1.4` | `[1.2-1.4] Mod Name` |
+| Format | Example value | Workshop title |
+|--------|---------------|----------------|
+| One version | `1.2` | `[1.2] Mod Name` |
+| Two versions | `1.2 & 1.3` | `[1.2 & 1.3] Mod Name` |
+| Version range | `1.2-1.4` | `[1.2-1.4] Mod Name` |
 
 The card is prepended to every title the tool sets for the mod: the release title, the dev title, and the page title in every language. It is applied at upload time rather than being part of the mod name, so it never goes through translation and appears exactly once at the front of translated titles.
 
