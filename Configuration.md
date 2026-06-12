@@ -33,6 +33,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `upload_submods_by_default` | `false` | Upload submods when running `upload.py` without `-s`/`--submods` |
 | `workshop_name` | `""` | Optional override for the release Workshop title when it should differ from the `metadata.json` name. Also used as the source text for title translation. |
 | `workshop_dev_name` | `""` | Optional override for the dev mod name with `-d`/`--dev` |
+| `workshop_version_card` | `""` | Optional game version card shown in front of the Workshop title in every language, e.g. `[1.2] Mod Name`. Accepts `1.2`, `1.2 & 1.3`, or `1.2-1.4`. Applied at upload time, so it is never translated. See [Upload Tool](Upload-Tool#version-card). |
 
 ### Submod Mapping
 
