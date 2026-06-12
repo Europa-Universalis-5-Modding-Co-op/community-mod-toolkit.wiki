@@ -42,7 +42,15 @@ Reads YAML files from `main_menu/localization/<source_language>/` and writes tra
 
 EU5 markup tags are preserved during translation: `[...]`, `$...$`, `@...!`, `#...#!`.
 
-Lines that consist purely of tags or formatting characters are automatically skipped.
+Lines with no letters outside of tags (numbers, symbols, or pure formatting) are automatically skipped.
+
+### Output Validation
+
+Translated values are validated before they are written:
+
+- Gemini responses that are not a single localization value (leaked file structure, code fences, added line breaks, or runaway length) are rejected and retried up to 3 times.
+- If no usable translation is produced, the line keeps its source text and the key is automatically retried on the next run.
+- Unescaped double quotes in translated values are escaped so they cannot break the `.yml` file.
 
 ### Localization Tags
 
