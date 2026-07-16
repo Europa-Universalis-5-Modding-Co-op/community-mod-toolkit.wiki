@@ -69,7 +69,7 @@ When `translate_workshop_by_default = true` in config, the tool translates your 
 - **Description** is read from `assets/workshop/workshop-description.bbcode`.
 - Translated outputs are written to `assets/workshop/translations/`.
 
-To show a game version like `[1.2]` in front of the title, do not put it in the mod name (it would get translated and duplicated). Use `workshop_version_card` instead, which the [Upload Tool](Upload-Tool#version-card) prepends untranslated at upload time.
+To show a game version like `[1.3]` in front of the title, do not put it in the mod name (it would get translated and duplicated). Use `workshop_version_card` instead, which the [Upload Tool](Upload-Tool#version-card) prepends untranslated at upload time.
 
 ### Workshop Tags and Tokens
 

@@ -33,7 +33,7 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `upload_submods_by_default` | `false` | Upload submods when running `upload.py` without `-s`/`--submods` |
 | `workshop_name` | `""` | Optional override for the release Workshop title when it should differ from the `metadata.json` name. Also used as the source text for title translation. |
 | `workshop_dev_name` | `""` | Optional override for the dev mod name with `-d`/`--dev` |
-| `workshop_version_card` | `""` | Optional game version card added to the Workshop title in every language. Bracket formats (`1.x` for one version, `1.x & 1.y` for two versions, `1.x-1.y` for a version range) are shown in front of the title, e.g. `[1.2] Mod Name`. Suffix formats (`- 1.x` or `- v1.x`, optionally with a version name like `- v1.x Pavia`) are appended after it, e.g. `Mod Name - v1.2 Pavia`. Applied at upload time, so it is never translated. See [Upload Tool](Upload-Tool#version-card). |
+| `workshop_version_card` | `""` | Optional game version card added to the Workshop title in every language. Bracket formats (`1.x` for one version, `1.x & 1.y` for two versions, `1.x-1.y` for a version range) are shown in front of the title, e.g. `[1.3] Mod Name`. Suffix formats (`- 1.x` or `- v1.x`, optionally with a version name like `- v1.x Pavia`) are appended after it, e.g. `Mod Name - v1.2 Pavia`. Applied at upload time, so it is never translated. See [Upload Tool](Upload-Tool#version-card). |
 
 ### GUI Update Settings
 

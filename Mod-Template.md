@@ -10,7 +10,7 @@ The toolkit provides a complete mod template with everything needed to start a n
 	"id": "[modname].dev",
 	"version": "0.1",
 	"game_id": "eu5",
-	"supported_game_version": "1.1.*",
+	"supported_game_version": "1.3.*",
 	"short_description": "[Short Description]",
 	"tags": ["Government and Estates", "Trade and Economics", "..."]
 }
