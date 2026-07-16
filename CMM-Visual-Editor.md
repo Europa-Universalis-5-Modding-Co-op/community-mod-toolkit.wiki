@@ -12,7 +12,7 @@ Double-click `tools/cmm-visual-editor.bat`, or run from the terminal:
 tools\cmm-visual-editor.bat
 ```
 
-The launcher opens the mod it is inside, regardless of the directory it is run from. Launching while an editor is already running replaces the running instance.
+The launcher opens the mod it is inside, regardless of the directory it is run from. Relaunching for the same mod asks to replace the running editor; editors for other mods are left running and the new launch uses the next free port.
 
 | Flag | Effect |
 |------|--------|
