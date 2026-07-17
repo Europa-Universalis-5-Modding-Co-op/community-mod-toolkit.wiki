@@ -50,15 +50,20 @@ When mod upload runs, a release folder is created at `../mod-name-release` conta
 
 ## Version Card
 
-Set `workshop_version_card` in `tools/config.toml` to show the supported game version in front of the Workshop title:
+Set `workshop_version_card` in `tools/config.toml` to show a game or mod version in the Workshop title. Bracket formats are shown in front of the title; suffix formats are appended after it:
 
 | Format | Example value | Workshop title |
 |--------|---------------|----------------|
 | One version | `1.2` | `[1.2] Mod Name` |
 | Two versions | `1.2 & 1.3` | `[1.2 & 1.3] Mod Name` |
 | Version range | `1.2-1.4` | `[1.2-1.4] Mod Name` |
+| Suffix | `- 1.2` | `Mod Name - 1.2` |
+| Suffix with `v` | `- v1.2` | `Mod Name - v1.2` |
+| Suffix with version name | `- v1.2 Pavia` | `Mod Name - v1.2 Pavia` |
 
-The card is prepended to every title the tool sets for the mod: the release title, the dev title, and the page title in every language. It is applied at upload time rather than being part of the mod name, so it never goes through translation and appears exactly once at the front of translated titles.
+The card is applied to every title the tool sets for the mod: the release title, the dev title, and the page title in every language. It is applied at upload time rather than being part of the mod name, so it never goes through translation and appears exactly once in each translated title.
+
+Steam limits Workshop titles to 128 bytes. A translated title that ends up over the limit is uploaded with the source-language title instead; a source title over the limit is skipped with a warning.
 
 Keep the version out of the name in `metadata.json` and out of `workshop_name`; the card is added on top of whichever name is used. Submod titles are not affected.
 

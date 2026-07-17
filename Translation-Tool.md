@@ -38,7 +38,7 @@ Mod localization (`-m`) and change notes (`-cn`) do not require a `workshop_uplo
 
 ## Localization
 
-Reads YAML files from `main_menu/localization/<source_language>/` and writes translated `.yml` files to each target language directory.
+Reads YAML files from `main_menu/localization/<source_language>/` and writes translated `.yml` files to each target language directory. Translated files whose source file no longer exists are removed automatically.
 
 EU5 markup tags are preserved during translation: `[...]`, `$...$`, `@...!`, `#...#!`.
 

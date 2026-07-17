@@ -30,6 +30,12 @@
   - [Submods](Translation-Tool#submods)
   - [Caching](Translation-Tool#caching)
   - [Tags and Tokens](Translation-Tool#tags-and-tokens)
+- [GUI Update Tool](GUI-Update-Tool)
+  - [Setup](GUI-Update-Tool#setup)
+  - [Updating After a Game Patch](GUI-Update-Tool#updating-after-a-game-patch)
+  - [Full-File Overrides](GUI-Update-Tool#full-file-overrides)
+  - [Commands](GUI-Update-Tool#commands)
+  - [Configuration](GUI-Update-Tool#configuration)
 - [CMM Visual Editor](CMM-Visual-Editor)
 
 </details>
