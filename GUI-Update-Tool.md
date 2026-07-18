@@ -93,7 +93,7 @@ python tools/gui_update.py refresh
 
 Refresh rebuilds tracking from the current mod and game state without merging: new overrides are tracked, removed ones are pruned, and everything is re-baselined to the installed vanilla. If un-merged vanilla changes would be dropped by re-baselining, it warns and asks before proceeding.
 
-You do not need refresh for the normal patch cycle - `merge` tracks new overrides on its own.
+In the normal patch cycle, `merge` tracks new overrides on its own.
 
 ## Beta Builds
 

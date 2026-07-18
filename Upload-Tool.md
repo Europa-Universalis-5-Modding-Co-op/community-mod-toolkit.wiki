@@ -9,14 +9,14 @@ Steam must be running for uploads to work.
 2. **Set the Workshop item ID:** Update `workshop_upload_item_id` in `tools/config.toml`. Set to `0` to create a new item on first upload.
 
 3. **Add thumbnails:**
-   - `.metadata/thumbnail.png` &mdash; Used for dev uploads (and release if no release thumbnail exists).
-   - `.metadata/thumbnail-release.png` &mdash; Used for release uploads (optional).
+   - `.metadata/thumbnail.png` - Used for dev uploads (and release if no release thumbnail exists).
+   - `.metadata/thumbnail-release.png` - Used for release uploads (optional).
 
 4. **Set default upload targets** in `tools/config.toml`:
-   - `upload_mod_by_default` &mdash; Upload mod files by default.
-   - `upload_workshop_pages_by_default` &mdash; Upload workshop pages by default.
-   - `upload_submods_by_default` &mdash; Upload submods by default.
-   - `upload_change_notes_by_default` &mdash; Upload change notes by default.
+   - `upload_mod_by_default` - Upload mod files by default.
+   - `upload_workshop_pages_by_default` - Upload workshop pages by default.
+   - `upload_submods_by_default` - Upload submods by default.
+   - `upload_change_notes_by_default` - Upload change notes by default.
 
 5. **Install dependencies** (if not already done via setup.py):
    ```bash
@@ -75,8 +75,8 @@ python tools/upload.py -d
 ```
 
 Configure in `tools/config.toml`:
-- `workshop_upload_item_id_dev` &mdash; Dev Workshop item ID (set to `0` for first-time creation).
-- `workshop_dev_name` &mdash; Optional name override for dev uploads.
+- `workshop_upload_item_id_dev` - Dev Workshop item ID (set to `0` for first-time creation).
+- `workshop_dev_name` - Optional name override for dev uploads.
 
 This creates a release folder at `../mod-name-dev` and uploads it to the dev Workshop item.
 
@@ -105,7 +105,7 @@ To include submods in every upload by default, set `upload_submods_by_default = 
 
 ## Change Notes
 
-Change notes are an independent upload target. They are submitted via their own `SubmitItemUpdate` calls, separate from mod content and workshop page uploads, so they never create duplicate changelog entries.
+Change notes are an independent upload target: they are submitted separately from mod content and workshop page uploads, so they never create duplicate changelog entries.
 
 ```bash
 python tools/upload.py -cn
@@ -132,13 +132,15 @@ Change notes are read from `assets/workshop/change-notes.bbcode`. The file suppo
 
 When uploading, the tool matches the version in `.metadata/metadata.json` against the entries in the file. The `#` delimiter is stripped and the behavior depends on whether the header has a trailing colon:
 
-- **With colon** (`# v1.2.0:`) &mdash; The version line is prepended to the upload: `v1.2.0:` followed by the body.
-- **Without colon** (`# v1.2.0`) &mdash; Only the body is uploaded, with no version line.
+- **With colon** (`# v1.2.0:`) - The version line is prepended to the upload as `[b]v1.2.0:[/b]`, followed by the body.
+- **Without colon** (`# v1.2.0`) - Only the body is uploaded.
+
+BBCode headers (`[b]v1.2.0:[/b]` or `[b]v1.2.0[/b]`) are also accepted; the header line is always included in the upload.
 
 For example, the `v1.2.0` entry above would be uploaded as:
 
 ```
-v1.2.0:
+[b]v1.2.0:[/b]
 [list]
 [*] Added feature X
 [*] Fixed bug Y

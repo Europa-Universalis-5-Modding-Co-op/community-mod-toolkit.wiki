@@ -13,9 +13,9 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `translate_workshop_by_default` | `false` | Auto-translate workshop title and description. Overridden by `-wp`/`--workshop-pages` |
 | `workshop_description_translator` | `"gemini-3-flash"` | API for workshop description translation |
 | `workshop_title_translator` | `"gemini-3-flash"` | API for workshop title translation |
-| `gemini_localization_system_prompt` | *(built-in)* | System prompt for Gemini localization translations |
-| `gemini_description_system_prompt` | *(built-in)* | System prompt for Gemini description translations |
-| `gemini_title_system_prompt` | *(built-in)* | System prompt for Gemini title translations |
+| `gemini_localization_system_prompt` | *(preset in config.toml)* | System prompt for Gemini localization translations |
+| `gemini_description_system_prompt` | *(preset in config.toml)* | System prompt for Gemini description translations |
+| `gemini_title_system_prompt` | *(preset in config.toml)* | System prompt for Gemini title translations |
 | `gemini_additional_context` | `""` | Optional additional context appended to all Gemini translation prompts (localization, title, and description). Useful for providing mod-specific terminology or thematic context. Skipped when blank. |
 | `translate_change_notes_by_default` | `false` | Include change notes when running `translate.py` without `-cn`/`--change-notes` |
 | `translate_submods_by_default` | `false` | Include submods when running `translate.py` without `-s`/`--submods` |

@@ -1,6 +1,6 @@
 `translate.py` auto-translates localization files and Steam Workshop page titles/descriptions using DeepL or Gemini. It reads from the source language directory and writes translated files for every EU5 supported language.
 
-Localization and workshop translations are independent &mdash; either side can be missing and the script processes whatever is available.
+Localization and workshop translations are independent - either side can be missing and the script processes whatever is available.
 
 ## Setup
 
@@ -100,7 +100,7 @@ With `-s`/`--submods`, each folder under `submods/` is processed independently:
 | `submods/<name>/workshop/workshop-description.bbcode` | Workshop description source |
 | `submods/<name>/workshop/translations/` | Workshop translation output |
 
-Template resolution order for submods: submod template &rarr; main mod template &rarr; built-in default.
+Template resolution order for submods: submod template -> main mod template -> built-in default.
 
 Every input part is optional. If a submod has only a workshop description and no localization folder, the script translates the description and skips localization for that submod.
 
@@ -114,7 +114,7 @@ python tools/translate.py -cn
 
 Or set `translate_change_notes_by_default = true` in `tools/config.toml`.
 
-Change notes are read from `assets/workshop/change-notes.bbcode`. The file supports multiple versioned entries using `# v` headers &mdash; only the latest (topmost) entry body is translated (the version header line is never included in translations). See [Upload Tool &mdash; Change Notes](Upload-Tool#change-notes) for the file format.
+Change notes are read from `assets/workshop/change-notes.bbcode`. The file supports multiple versioned entries; only the latest (topmost) entry body is translated. See [Upload Tool - Change Notes](Upload-Tool#change-notes) for the file format.
 
 Translated change notes are written to `assets/workshop/translations/change-notes_<lang>.txt`.
 

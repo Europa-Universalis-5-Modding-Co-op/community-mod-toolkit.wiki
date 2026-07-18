@@ -8,16 +8,16 @@ This toolkit is a companion to the [Community Mod Framework](https://github.com/
 |---------|-------------|
 | [Mod Template](Mod-Template) | Ready-to-use project structure with metadata, thumbnails, localization starters, Workshop page template, submod example, and README. |
 | [Editor and Git Configuration](Editor-and-Git-Configuration) | Pre-configured `.editorconfig`, `.gitattributes`, `.gitignore`, and `.ignore` that automatically enforce EU5 formatting conventions (UTF-8 BOM, line endings, indentation). |
-| [Upload Tool](Upload-Tool) | Build a minimal release folder and upload to Steam Workshop. Supports dev/release separation, workshop page updates, submods, and version-gated uploads. |
+| [Upload Tool](Upload-Tool) | Build a minimal release folder and upload to Steam Workshop. Supports dev/release separation, workshop page updates, change notes, submods, and version-gated uploads. |
 | [Translation Tool](Translation-Tool) | Auto-translate localization files and Workshop page titles/descriptions using DeepL or Gemini. Hash-based caching to skip unchanged content. |
 | [GUI Update Tool](GUI-Update-Tool) | Track the vanilla GUI definitions your mod overrides and three-way merge vanilla changes into them after each game update. |
-| [CMM Visual Editor](CMM-Visual-Editor) | Browser-based visual editor for creating [Community Mod Menu](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/wiki/Community-Mod-Menu) settings without writing code. |
+| [CMM Visual Editor](CMM-Visual-Editor) | Browser-based visual editor for creating [Community Mod Menu](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/wiki/Community-Mod-Menu) settings without scripting by hand. |
 
 ## Requirements
 
-- **Python 3.x** &mdash; Required for running the tools.
-- **Git** &mdash; Required for version control and toolkit setup/updates.
-- **Europa Universalis V** &mdash; The game this toolkit is designed for.
+- **Python 3.x** - Required for running the tools.
+- **Git** - Required for version control and toolkit setup/updates.
+- **Europa Universalis V** - The game this toolkit is designed for.
 
 ## Links
 
