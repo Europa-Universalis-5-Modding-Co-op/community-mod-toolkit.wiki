@@ -1,10 +1,10 @@
 ## Automatic Setup
 
-`setup.py` copies all toolkit files into your mod folder and adds the toolkit repository as a Git remote. Having the remote lets you update the toolkit later by merging from the `toolkit-release` branch.
+`setup.py` copies all toolkit files into your mod folder and links the toolkit's Git history. The link lets you update the toolkit later by merging from the `toolkit-release` branch. If your repository has an `origin` remote, the toolkit is also added as a fetch-only `cmt` remote.
 
-1. **Push your mod to a Git repository:**
-   - **Existing mods:** If you haven't already, push your mod to a Git repository.
-   - **New mods:** Create, initialize, and push a new empty Git repo in the Europa Universalis V `mod/` folder.
+1. **Prepare your mod folder:**
+   - **New mods:** Create an empty folder in the Europa Universalis V `mod/` folder. The setup script initializes a Git repository in it.
+   - **Existing mods:** The mod folder must be a Git repository with your work committed.
 
 2. **From the root of your mod folder, run:**
    ```bash
@@ -22,12 +22,12 @@ The script will not overwrite existing files and is safe to run on existing repo
    pip install -r tools/dependencies/requirements.txt
    ```
 
-Without the toolkit remote, you will need to manually check and copy over updates. If you are familiar with Git, you can also manually add the remote for ease of updating.
+You will need to manually check and copy over updates.
 
 ## Updating
 
-If you used the automatic setup, update the toolkit by merging from the remote:
+If you used the automatic setup, update the toolkit by merging the latest release:
 ```bash
-git fetch cmt
-git merge cmt/toolkit-release --no-edit
+git fetch https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-toolkit.git toolkit-release
+git merge FETCH_HEAD --no-edit
 ```
