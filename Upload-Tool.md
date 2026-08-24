@@ -2,6 +2,8 @@
 
 Steam must be running for uploads to work.
 
+To upload from GitHub Actions instead, see the [Release Workflow](Release-Workflow). It shares this tool's configuration, but cannot set Workshop tags or upload translated Workshop pages, so those stay here.
+
 ## Setup
 
 1. **Set your mod's metadata:** Edit `.metadata/metadata.json` with your mod name and ID. Append ` Dev` to the name and `.dev` to the ID for development (these suffixes are stripped for release builds). The `tags` array sets the mod's Steam Workshop tags. To give the Workshop page a different title than the mod name, set `workshop_name` in `tools/config.toml`.

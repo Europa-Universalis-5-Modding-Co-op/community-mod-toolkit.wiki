@@ -35,6 +35,20 @@ The toolkit uses two configuration files: `tools/config.toml` and `.env` in the 
 | `workshop_dev_name` | `""` | Optional override for the dev mod name with `-d`/`--dev` |
 | `workshop_version_card` | `""` | Optional game version card added to the Workshop title in every language. Bracket formats (`1.x` for one version, `1.x & 1.y` for two versions, `1.x-1.y` for a version range) are shown in front of the title, e.g. `[1.3] Mod Name`. Suffix formats (`- 1.x` or `- v1.x`, optionally with a version name like `- v1.x Pavia`) are appended after it, e.g. `Mod Name - v1.2 Pavia`. Applied at upload time, so it is never translated. See [Upload Tool](Upload-Tool#version-card). |
 
+### Release Workflow Settings
+
+Used by the [Release Workflow](Release-Workflow) in GitHub Actions. The workflow also reads the Upload Settings above.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `ci_release_upload_trigger` | `"off"` | When the workflow publishes the release Workshop item on its own. Options: `off`, `push`, `pr-merge`. An automatic release always requires the version to have changed. |
+| `ci_release_upload_branches` | `["main"]` | Branches watched by `ci_release_upload_trigger` |
+| `ci_release_upload_submods` | `false` | Upload submods on an automatic release run |
+| `ci_dev_upload_trigger` | `"off"` | When the workflow publishes the dev Workshop item on its own. Options: `off`, `push`, `pr-merge`. Dev uploads ignore the version. |
+| `ci_dev_upload_branches` | `["dev"]` | Branches watched by `ci_dev_upload_trigger` |
+| `ci_dev_upload_workshop_description` | `false` | Update the Workshop description on an automatic dev run |
+| `ci_release_files` | `[]` | Repository files attached to every GitHub release as-is, e.g. `["tools/cmm-visual-editor.bat"]` |
+
 ### GUI Update Settings
 
 | Key | Default | Description |
@@ -57,6 +71,20 @@ workshop_id = 0
 ```
 
 Any submod in `submods/` without a matching `mod_id` entry will be uploaded as a new Workshop item and written back to the config.
+
+Both `[[submods]]` and `[[ci_release_archives]]` must come after every other setting in the file, since TOML reads everything below an array of tables as part of it.
+
+### Release Archives
+
+Used by the [Release Workflow](Release-Workflow). Each `[[ci_release_archives]]` entry builds one zip from repository files and attaches it to every GitHub release. `from` is the path in the repository, `to` is the path inside the zip:
+
+```toml
+[[ci_release_archives]]
+name = "my-extra-download"
+files = [{ from = "submods/my-submod/main_menu/gui/my_check.gui", to = "main_menu/gui/my_check.gui" }]
+```
+
+A `to` ending in `/` keeps the source filename.
 
 ## .env
 

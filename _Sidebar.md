@@ -39,6 +39,13 @@
   - [Full-File Overrides](GUI-Update-Tool#full-file-overrides)
   - [Commands](GUI-Update-Tool#commands)
   - [Configuration](GUI-Update-Tool#configuration)
+- [Release Workflow](Release-Workflow)
+  - [Setup](Release-Workflow#setup)
+  - [Running a Release](Release-Workflow#running-a-release)
+  - [Dev Uploads](Release-Workflow#dev-uploads)
+  - [Automatic Uploads](Release-Workflow#automatic-uploads)
+  - [Release Downloads](Release-Workflow#release-downloads)
+  - [Configuration](Release-Workflow#configuration)
 - [CMM Visual Editor](CMM-Visual-Editor)
 
 </details>
