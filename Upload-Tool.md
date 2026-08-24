@@ -82,6 +82,18 @@ Configure in `tools/config.toml`:
 
 This creates a release folder at `../mod-name-dev` and uploads it to the dev Workshop item.
 
+To give the dev item its own Workshop page text, add `assets/workshop/workshop-description-dev.bbcode`. A dev upload uses it in place of `workshop-description.bbcode`; a file that is missing or empty falls back to the release description, so a blank placeholder never wipes the dev page.
+
+Write `$release-description$` anywhere in it and the release description is substituted in at upload time, so the dev page can be a short warning followed by the normal text without keeping two copies of it:
+
+```
+[b]This is the development build. Expect breakage.[/b]
+
+$release-description$
+```
+
+The dev description is not translated, so it applies to the source language and the other languages keep the translated release text.
+
 ## Submods
 
 Upload all submods from `submods/`:

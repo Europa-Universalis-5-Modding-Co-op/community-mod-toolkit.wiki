@@ -17,13 +17,16 @@ The workflow has two channels. **Release** publishes to `workshop_upload_item_id
 
 Steam Guard does not have to be turned off, and the code only has to be answered once, on your own machine. SteamCMD caches what it gets back in a `config.vdf`, and handing that file to the workflow is what lets it log in without a prompt.
 
-1. Download Valve's [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) and run it once, logging in as the Workshop account:
+1. Download Valve's [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD), run it, and log in at its own prompt:
    ```bash
-   steamcmd +login <username> <password> +quit
+   steamcmd
    ```
-   Answer the code it emails you.
+   ```bash
+   login <username>
+   ```
+   It asks for the password, then the Steam Guard code. Type the password at SteamCMD's prompt rather than passing it on the command line: a password containing `&`, `^`, `|` or `%` is mangled by the shell before SteamCMD ever sees it, and the login fails with no code email to show for it.
 
-2. Run it again with no password. It should log straight in with no code:
+2. Type `quit`, then confirm the login is cached. This should go straight through with no code:
    ```bash
    steamcmd +login <username> +quit
    ```
@@ -56,7 +59,7 @@ A dry run with `publish` unchecked is the safest first use: it proves the stagin
 
 ## Dev Uploads
 
-Set `channel` to `dev` to publish to `workshop_upload_item_id_dev` instead. A dev run uses the dev identity throughout: the ` Dev` name suffix and `.dev` ID are kept rather than stripped, `.metadata/thumbnail.png` is used rather than `.metadata/thumbnail-release.png`, and `workshop_dev_name` overrides the title if it is set. This is the same build a local `python tools/upload.py -d` produces.
+Set `channel` to `dev` to publish to `workshop_upload_item_id_dev` instead. A dev run uses the dev identity throughout: the ` Dev` name suffix and `.dev` ID are kept rather than stripped, `.metadata/thumbnail.png` is used rather than `.metadata/thumbnail-release.png`, `workshop_dev_name` overrides the title if it is set, and an `assets/workshop/workshop-description-dev.bbcode` holding any text is used as the page description in place of the release one, with `$release-description$` in it replaced by the release description. This is the same build a local `python tools/upload.py -d` produces.
 
 Dev runs ignore the version. Publishing the same version to the dev item over and over is the point, so there is nothing to bump between runs.
 
