@@ -9,10 +9,34 @@ The workflow has two channels. **Release** publishes to `workshop_upload_item_id
 2. **Add the Steam account as repository secrets.** In the repository, go to Settings, then Secrets and variables, then Actions, and add:
    - `WORKSHOP_USERNAME` - the Steam account that owns the Workshop items.
    - `WORKSHOP_PASSWORD` - that account's password.
+   - `STEAM_CONFIG_VDF` - the account's SteamCMD credentials, see [Steam Guard](#steam-guard). Only an account with Steam Guard turned off can skip this one.
 
-   SteamCMD logs in without a prompt, so the account must be able to sign in non-interactively. An account that answers every login with a Steam Guard code cannot be used.
+3. **Check the workflow file is in your repository** at `.github/workflows/cmt-create-release.yml`. The toolkit setup puts it there. Pushing it for the first time needs a credential allowed to write workflow files. SSH keys, GitHub Desktop and `gh` already are; a classic personal access token needs the `workflow` scope and a fine-grained one needs Contents and Workflows write access, or the push is rejected with `refusing to allow ... to create or update workflow`.
 
-3. **Check the workflow file is in your repository** at `.github/workflows/cmt-create-release.yml`. The toolkit setup puts it there. Pushing it for the first time needs a credential with the `workflow` scope: SSH keys, GitHub Desktop and `gh` have it, a classic personal access token without that scope is rejected with `refusing to allow ... to create or update workflow`.
+## Steam Guard
+
+Steam Guard does not have to be turned off, and the code only has to be answered once, on your own machine. SteamCMD caches what it gets back in a `config.vdf`, and handing that file to the workflow is what lets it log in without a prompt.
+
+1. Download Valve's [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) and run it once, logging in as the Workshop account:
+   ```bash
+   steamcmd +login <username> <password> +quit
+   ```
+   Answer the code it emails you.
+
+2. Run it again with no password. It should log straight in with no code:
+   ```bash
+   steamcmd +login <username> +quit
+   ```
+
+3. Encode the `config/config.vdf` it wrote next to `steamcmd.exe`:
+   ```
+   certutil -encode -f .\config\config.vdf tmp.b64 && findstr /v /c:- tmp.b64 > config_base64.txt
+   ```
+   On Linux or macOS the file is under `~/Steam/config/` and the command is `base64 config/config.vdf > config_base64.txt`.
+
+4. Put the contents of `config_base64.txt` in the `STEAM_CONFIG_VDF` repository secret. Delete the local copies; the file is a live credential and belongs in neither the repository nor a chat window.
+
+The workflow decodes it into SteamCMD's config directory before every login. If a run ever fails on a Steam Guard prompt again, the cached credential has expired: repeat the steps above, or run `steamcmd +set_steam_guard_code <code>` locally with the new emailed code, and replace the secret.
 
 ## Running a Release
 
@@ -38,7 +62,7 @@ Dev runs ignore the version. Publishing the same version to the dev item over an
 
 ## Automatic Uploads
 
-Each channel can publish on its own when you push or merge into a branch you name. Both are off until you configure them.
+Each channel can publish on its own, on a branch you name. Both are off until you set a trigger in `tools/config.toml`, in the Release Workflow section the toolkit adds between the upload settings and the GUI update settings:
 
 ```toml
 ci_dev_upload_trigger = "push"
@@ -48,13 +72,41 @@ ci_release_upload_trigger = "pr-merge"
 ci_release_upload_branches = ["main"]
 ```
 
-`push` fires on any push to a listed branch, which includes a merged pull request. `pr-merge` fires only on a pull request merged into one, so direct commits to the branch publish nothing. `off` disables the channel's trigger.
+| Trigger | Fires |
+|---------|-------|
+| `off` | Never. Only a manual run publishes this channel. |
+| `push` | On any push to a listed branch, which includes a merged pull request. |
+| `pr-merge` | Only on a pull request merged into a listed branch, so direct commits publish nothing. |
+| `nightly` | Once a night, and only when there is something new. See below. |
 
 **A release upload always requires the version to have changed.** An automatic release run stops when the version in `.metadata/metadata.json` is already tagged and already on the Workshop, whatever `upload_only_on_version_change` says. So a branch configured for automatic releases publishes when, and only when, you bump the version.
 
-A dev upload has no such check and publishes every time its trigger fires.
+A dev upload has no version check on `push` or `pr-merge`, and publishes every time its trigger fires.
 
 An automatic release run also uploads the Workshop description and this version's change notes. An automatic dev run uploads neither, unless `ci_dev_upload_workshop_description = true`, which keeps a per-commit dev upload from filling the item's changelog.
+
+## Nightly Uploads
+
+Set a channel's trigger to `nightly` and it publishes once a night from the first branch in its `_branches` list:
+
+```toml
+ci_dev_upload_trigger = "nightly"
+ci_dev_upload_branches = ["dev"]
+```
+
+Only one channel can be nightly. If both are set, the release channel wins.
+
+A nightly run publishes only when there is something new:
+
+- **Dev** compares the branch tip against the commit the dev item was last built from, recorded as a `cmt-dev-uploaded-<branch>` tag that every dev upload moves. A quiet day publishes nothing.
+- **Release** uses the version, exactly as any other automatic release run does. A night with no version bump publishes nothing.
+
+The time is the `cron` line at the top of `.github/workflows/cmt-create-release.yml`, set to 04:17 UTC. GitHub reads the schedule from the workflow file, so it cannot come from `tools/config.toml`; change the time by editing that one line. Scheduled runs are queued rather than exact and can be delayed by several minutes at busy times.
+
+Two things GitHub does to scheduled workflows, worth knowing before you rely on one:
+
+- A schedule always fires on the repository's default branch, so the workflow reads `tools/config.toml` from there to learn which branch to publish. Keep the nightly settings on the default branch, not only on the branch being published.
+- In a public repository, scheduled workflows are disabled automatically when no repository activity has occurred in 60 days, and turning them back on takes a visit to the Actions tab.
 
 ## Release Downloads
 
@@ -86,11 +138,11 @@ That produces `my-extra-download.zip` beside the mod zip. A `to` ending in `/` k
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `ci_release_upload_trigger` | `"off"` | When the workflow publishes the release Workshop item on its own. Options: `off`, `push`, `pr-merge` |
-| `ci_release_upload_branches` | `["main"]` | Branches watched by `ci_release_upload_trigger` |
+| `ci_release_upload_trigger` | `"off"` | When the workflow publishes the release Workshop item on its own. Options: `off`, `push`, `pr-merge`, `nightly` |
+| `ci_release_upload_branches` | `["main"]` | Branches watched by `ci_release_upload_trigger`. A nightly uses the first. |
 | `ci_release_upload_submods` | `false` | Also upload submods on an automatic release run |
-| `ci_dev_upload_trigger` | `"off"` | When the workflow publishes the dev Workshop item on its own. Options: `off`, `push`, `pr-merge` |
-| `ci_dev_upload_branches` | `["dev"]` | Branches watched by `ci_dev_upload_trigger` |
+| `ci_dev_upload_trigger` | `"off"` | When the workflow publishes the dev Workshop item on its own. Options: `off`, `push`, `pr-merge`, `nightly` |
+| `ci_dev_upload_branches` | `["dev"]` | Branches watched by `ci_dev_upload_trigger`. A nightly uses the first. |
 | `ci_dev_upload_workshop_description` | `false` | Also update the Workshop description on an automatic dev run |
 | `ci_release_files` | `[]` | Repository files attached to every GitHub release as-is |
 | `[[ci_release_archives]]` | *(none)* | Zips built from repository files and attached to every GitHub release |

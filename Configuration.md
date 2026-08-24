@@ -41,11 +41,11 @@ Used by the [Release Workflow](Release-Workflow) in GitHub Actions. The workflow
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `ci_release_upload_trigger` | `"off"` | When the workflow publishes the release Workshop item on its own. Options: `off`, `push`, `pr-merge`. An automatic release always requires the version to have changed. |
-| `ci_release_upload_branches` | `["main"]` | Branches watched by `ci_release_upload_trigger` |
+| `ci_release_upload_trigger` | `"off"` | When the workflow publishes the release Workshop item on its own. Options: `off`, `push`, `pr-merge`, `nightly`. An automatic release always requires the version to have changed. |
+| `ci_release_upload_branches` | `["main"]` | Branches watched by `ci_release_upload_trigger`. A nightly uses the first. |
 | `ci_release_upload_submods` | `false` | Upload submods on an automatic release run |
-| `ci_dev_upload_trigger` | `"off"` | When the workflow publishes the dev Workshop item on its own. Options: `off`, `push`, `pr-merge`. Dev uploads ignore the version. |
-| `ci_dev_upload_branches` | `["dev"]` | Branches watched by `ci_dev_upload_trigger` |
+| `ci_dev_upload_trigger` | `"off"` | When the workflow publishes the dev Workshop item on its own. Options: `off`, `push`, `pr-merge`, `nightly`. A `nightly` dev upload runs only when the branch has moved; the other triggers ignore the version entirely. |
+| `ci_dev_upload_branches` | `["dev"]` | Branches watched by `ci_dev_upload_trigger`. A nightly uses the first. |
 | `ci_dev_upload_workshop_description` | `false` | Update the Workshop description on an automatic dev run |
 | `ci_release_files` | `[]` | Repository files attached to every GitHub release as-is, e.g. `["tools/cmm-visual-editor.bat"]` |
 

@@ -14,7 +14,7 @@
 
 The script will not overwrite existing files and is safe to run on existing repositories. After running, it deletes itself and installs the Python dependencies automatically.
 
-One of the files it adds is `.github/workflows/cmt-create-release.yml`, the [Release Workflow](Release-Workflow). Pushing it needs a credential with the `workflow` scope: SSH keys, GitHub Desktop and `gh` have it, and a classic personal access token without it is rejected with `refusing to allow ... to create or update workflow`. The workflow does nothing until you configure a Workshop item ID and the Steam secrets, so deleting it is fine if you do not want it.
+One of the files it adds is `.github/workflows/cmt-create-release.yml`, the [Release Workflow](Release-Workflow). Pushing it needs a credential allowed to write workflow files. SSH keys, GitHub Desktop and `gh` already are; a classic personal access token needs the `workflow` scope and a fine-grained one needs Contents and Workflows write access, or the push is rejected with `refusing to allow ... to create or update workflow`. The workflow does nothing until you configure a Workshop item ID and the Steam secrets, so deleting it is fine if you do not want it.
 
 ## Manual Setup
 
