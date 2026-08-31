@@ -8,14 +8,15 @@ The workflow has two channels. **Release** publishes to `workshop_upload_item_id
 
 2. **Add the Steam account as repository secrets.** In the repository, go to Settings, then Secrets and variables, then Actions, and add:
    - `WORKSHOP_USERNAME` - the Steam account that owns the Workshop items.
-   - `WORKSHOP_PASSWORD` - that account's password.
-   - `STEAM_CONFIG_VDF` - the account's SteamCMD credentials, see [Steam Guard](#steam-guard). Only an account with Steam Guard turned off can skip this one.
+   - `STEAM_CONFIG_VDF` - that account's cached SteamCMD credentials, see [Steam Guard](#steam-guard).
+
+   `STEAM_CONFIG_VDF` stands in for the password, so there is no need to store one. An account with Steam Guard turned off can use a `WORKSHOP_PASSWORD` secret instead and skip [Steam Guard](#steam-guard) entirely.
 
 3. **Check the workflow file is in your repository** at `.github/workflows/cmt-create-release.yml`. The toolkit setup puts it there. Pushing it for the first time needs a credential allowed to write workflow files. SSH keys, GitHub Desktop and `gh` already are; a classic personal access token needs the `workflow` scope and a fine-grained one needs Contents and Workflows write access, or the push is rejected with `refusing to allow ... to create or update workflow`.
 
 ## Steam Guard
 
-Steam Guard does not have to be turned off, and the code only has to be answered once, on your own machine. SteamCMD caches what it gets back in a `config.vdf`, and handing that file to the workflow is what lets it log in without a prompt.
+Steam Guard does not have to be turned off. Answer the code once on your own machine and give the cached credentials to the workflow as a secret.
 
 1. Download Valve's [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD), run it, and log in at its own prompt:
    ```bash
@@ -31,16 +32,15 @@ Steam Guard does not have to be turned off, and the code only has to be answered
    steamcmd +login <username> +quit
    ```
 
-3. Copy the encoded credentials to your clipboard. Run this in PowerShell, from any directory:
+3. Copy the encoded credentials to your clipboard. Run this in PowerShell:
    ```powershell
    $steam = Split-Path (Get-Command steamcmd).Source
    Set-Clipboard ([Convert]::ToBase64String([IO.File]::ReadAllBytes("$steam\config\config.vdf")))
    ```
-   It finds `config\config.vdf` next to `steamcmd.exe` on its own. If `steamcmd` is not on your PATH, set `$steam` to the folder holding `steamcmd.exe` instead of using the first line.
 
-4. Paste it into the `STEAM_CONFIG_VDF` repository secret. Nothing was written to disk, so there is nothing to clean up, and the credential leaves your clipboard the next time you copy something. It belongs in neither the repository nor a chat window.
+4. Paste it into the `STEAM_CONFIG_VDF` repository secret. It is a live credential and belongs in neither the repository nor a chat window.
 
-The workflow decodes it into SteamCMD's config directory before every login. If a run ever fails on a Steam Guard prompt again, the cached credential has expired: repeat the steps above, or run `steamcmd +set_steam_guard_code <code>` locally with the new emailed code, and replace the secret.
+If a run ever fails on a Steam Guard prompt, the cached credential has expired: repeat the steps above, or run `steamcmd +set_steam_guard_code <code>` locally with the new emailed code, and replace the secret.
 
 ## Running a Release
 
