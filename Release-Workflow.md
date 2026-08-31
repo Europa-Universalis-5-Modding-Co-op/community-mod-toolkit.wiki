@@ -31,12 +31,14 @@ Steam Guard does not have to be turned off, and the code only has to be answered
    steamcmd +login <username> +quit
    ```
 
-3. Encode the `config\config.vdf` it wrote next to `steamcmd.exe`:
-   ```bash
-   certutil -encode -f .\config\config.vdf tmp.b64 && findstr /v /c:- tmp.b64 > config_base64.txt
+3. Copy the encoded credentials to your clipboard. Run this in PowerShell, from any directory:
+   ```powershell
+   $steam = Split-Path (Get-Command steamcmd).Source
+   Set-Clipboard ([Convert]::ToBase64String([IO.File]::ReadAllBytes("$steam\config\config.vdf")))
    ```
+   It finds `config\config.vdf` next to `steamcmd.exe` on its own. If `steamcmd` is not on your PATH, set `$steam` to the folder holding `steamcmd.exe` instead of using the first line.
 
-4. Put the contents of `config_base64.txt` in the `STEAM_CONFIG_VDF` repository secret. Delete the local copies; the file is a live credential and belongs in neither the repository nor a chat window.
+4. Paste it into the `STEAM_CONFIG_VDF` repository secret. Nothing was written to disk, so there is nothing to clean up, and the credential leaves your clipboard the next time you copy something. It belongs in neither the repository nor a chat window.
 
 The workflow decodes it into SteamCMD's config directory before every login. If a run ever fails on a Steam Guard prompt again, the cached credential has expired: repeat the steps above, or run `steamcmd +set_steam_guard_code <code>` locally with the new emailed code, and replace the secret.
 
