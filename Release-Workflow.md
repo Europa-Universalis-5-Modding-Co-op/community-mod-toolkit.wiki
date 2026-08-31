@@ -31,11 +31,10 @@ Steam Guard does not have to be turned off, and the code only has to be answered
    steamcmd +login <username> +quit
    ```
 
-3. Encode the `config/config.vdf` it wrote next to `steamcmd.exe`:
-   ```
+3. Encode the `config\config.vdf` it wrote next to `steamcmd.exe`:
+   ```bash
    certutil -encode -f .\config\config.vdf tmp.b64 && findstr /v /c:- tmp.b64 > config_base64.txt
    ```
-   On Linux or macOS the file is under `~/Steam/config/` and the command is `base64 config/config.vdf > config_base64.txt`.
 
 4. Put the contents of `config_base64.txt` in the `STEAM_CONFIG_VDF` repository secret. Delete the local copies; the file is a live credential and belongs in neither the repository nor a chat window.
 
